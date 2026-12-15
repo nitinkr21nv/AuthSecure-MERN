@@ -1,4 +1,4 @@
-# AuthSecure — User Authentication System
+# AuthSecure - User Authentication System
 
 **Secure Access. Seamless Experience.**
 
