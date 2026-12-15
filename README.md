@@ -2,7 +2,22 @@
 
 **Secure Access. Seamless Experience.**
 
-AuthSecure is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) user authentication and role-based authorization application built for college full-stack coursework. It implements secure signup, login, `bcrypt` password hashing, JSON Web Token (JWT) authentication via `HttpOnly` cookies, token expiration, logout, protected user dashboards, and an admin authorization console.
+- **Live Website:** https://authsecure-mern.onrender.com
+- **GitHub Repository:** https://github.com/nitinkr21nv/AuthSecure-MERN
+
+AuthSecure is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) user authentication and role-based authorization application built for college full-stack coursework. It implements secure signup, login, `bcrypt` password hashing, JSON Web Token (JWT) authentication via `HttpOnly` cookies, token expiration, logout, protected user dashboards, and an admin authorization console—deployed live on Render with MongoDB Atlas cloud persistence.
+
+---
+
+## Live Deployment Architecture
+
+- **Hosting Platform:** Render Web Service (`Free` plan) serving both the compiled Vite React frontend (`client/dist`) and the Express.js REST API (`/api/*`) from a single HTTPS origin (`https://authsecure-mern.onrender.com`).
+- **Cloud Database:** MongoDB Atlas (`M0` free shared cluster) connected via `MONGODB_URI` so registration, login, and user records persist independently of any local machine.
+- **Production Security Configuration:**
+  - `app.set('trust proxy', 1)` for Render reverse-proxy IP resolution and rate limiting.
+  - Same-origin `HttpOnly`, `Secure`, `SameSite=Lax` JWT cookies (`auth_token`) + double-submit `csrf_token` / `X-CSRF-Token` validation + `Origin` checks.
+  - Helmet Content Security Policy (CSP) configured to allow self-hosted assets, Google Fonts, and inline SVG favicon.
+  - Blueprint specification documented in [render.yaml](render.yaml).
 
 ---
 

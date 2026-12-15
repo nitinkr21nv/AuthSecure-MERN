@@ -1,13 +1,14 @@
 # Test Report — AuthSecure
 
-**Execution Date:** 2026-12-14  
-**Environment:** Windows 11, Node.js v26.13.1, MongoDB v8.2.5 (`127.0.0.1:27017`), Vite v6.4.6, Chromium (Playwright)
+**Execution Date:** 2026-12-15  
+**Local Environment:** Windows 11, Node.js v26.13.1, MongoDB v8.2.5 (`127.0.0.1:27017`), Vite v6.4.6, Chromium (Playwright)  
+**Production Environment:** Render Free Web Service (`https://authsecure-mern.onrender.com`) + MongoDB Atlas `M0` Cloud Cluster
 
 ## Summary
 
-- **Automated Backend API & Security Suite (`npm test`):** **20 / 20 Passed**, 0 Failed, 0 Skipped (1838.75 ms)
-- **Frontend Production Build (`npm run build`):** **Passed** (exit code `0`, `dist/` generated in 3.11 s)
-- **Live Browser End-to-End Verification (Playwright):** **Passed** across Registration, Login, Protected Dashboard, Refresh Persistence, Normal User `403` Redirect, `404`, Logout, Admin Console, and Mobile (`375×812`) responsiveness.
+- **Automated Backend API & Security Suite (`npm test`):** **20 / 20 Passed**, 0 Failed, 0 Skipped (1899.24 ms)
+- **Frontend Production Build (`npm run build`):** **Passed** (exit code `0`, `dist/` generated in 4.17 s)
+- **Local & Live Production Browser End-to-End Verification:** **Passed** on both `http://localhost:5173` and `https://authsecure-mern.onrender.com` across `/api/health`, Registration, Login, Protected Dashboard, Refresh Persistence, Normal User `403` Redirect, `404`, Logout, Admin Console (zero password hashes in `GET /api/admin/users`), and Mobile (`375×812`) responsiveness.
 
 ---
 

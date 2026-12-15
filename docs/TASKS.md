@@ -55,4 +55,14 @@
 
 ## Phase 10: Final Compliance Verification & Git Commits
 - [x] Verify all mandatory & bonus requirements, git status (no `.env` or `node_modules`), and final test pass
-- [ ] Commit final project files cleanly
+- [x] Commit final project files cleanly
+
+## Phase 11: Cloud Deployment & Live Verification
+- [x] Configure unified production Express SPA serving, `trust proxy`, Helmet CSP, and `render.yaml`
+- [x] Provision MongoDB Atlas free `M0` database user (`authsecure_app`) and Network Access (`0.0.0.0/0`)
+- [x] Seed production admin account (`admin@authsecure.app`) into MongoDB Atlas
+- [x] Push code to existing GitHub repository (`https://github.com/nitinkr21nv/AuthSecure-MERN`)
+- [x] Deploy unified Web Service (`authsecure-mern`) on Render Free plan (`https://authsecure-mern.onrender.com`)
+- [x] Verify live site end-to-end (health, registration, login, refresh, RBAC 403, logout, admin console)
+- [x] Update `README.md`, GitHub repository metadata, PDF, and DOCX reports with live deployment details
+- [x] Verify zero secrets, passwords, DB credentials, or `.env` files exist in GitHub repository

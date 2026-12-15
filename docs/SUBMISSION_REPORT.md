@@ -4,7 +4,9 @@
 **Roll Number:** 251810700330  
 **Project Title:** User Authentication System (**AuthSecure**)  
 **Tagline:** Secure Access. Seamless Experience.  
-**Technology Stack:** MongoDB, Express.js, React.js (Vite), Node.js, JWT, bcrypt
+**Live Website:** https://authsecure-mern.onrender.com  
+**GitHub Repository:** https://github.com/nitinkr21nv/AuthSecure-MERN  
+**Technology Stack:** MongoDB Atlas, Express.js, React.js (Vite), Node.js, JWT, bcrypt
 
 ---
 
@@ -150,11 +152,18 @@ function authorizeRoles(...allowedRoles) {
 
 ---
 
-## 11. Test Results
+## 11. Cloud Deployment & Live Test Results
 
-- **Automated Backend Integration & Security Suite (`npm test`):** **20 / 20 tests passed** against live MongoDB (`authsecure_test`), covering registration validation, duplicate rejection, bcrypt verification, login, JWT cookie flags, expired/tampered token rejection, RBAC 403/200, privilege escalation prevention, CSRF/Origin checks, NoSQL injection rejection, logout, and DB health degradation (`503`).
-- **Frontend Production Build (`npm run build`):** Succeeded (`exit 0`, `client/dist/` generated in 3.11 s).
-- **Live Browser End-to-End Verification:** Verified full signup -> login -> dashboard -> page refresh persistence -> normal user `/admin` block -> logout -> admin login -> admin console -> mobile `375×812` layout in Playwright Chromium.
+### Production Deployment Summary
+- **Live URL:** https://authsecure-mern.onrender.com (Render Free Web Service)
+- **Source Repository:** https://github.com/nitinkr21nv/AuthSecure-MERN
+- **Database:** MongoDB Atlas Free `M0` Cloud Cluster (`authsecure` database)
+- **Production Setup:** Express serves the Vite production bundle (`client/dist`) alongside `/api/*` under HTTPS on the same origin with `trust proxy`, `HttpOnly` + `Secure` + `SameSite=Lax` cookies, CSRF double-submit verification, Helmet CSP, and Render environment variables (`NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=1h`, `BCRYPT_SALT_ROUNDS=12`).
+
+### Test Results
+- **Automated Backend Integration & Security Suite (`npm test`):** **20 / 20 tests passed** against MongoDB (`authsecure_test`), covering registration validation, duplicate rejection, bcrypt verification, login, JWT cookie flags, expired/tampered token rejection, RBAC 403/200, privilege escalation prevention, CSRF/Origin checks, NoSQL injection rejection, logout, and DB health degradation (`503`).
+- **Frontend Production Build (`npm run build`):** Succeeded (`exit 0`, `client/dist/` built cleanly).
+- **Live Production Verification (`https://authsecure-mern.onrender.com`):** Verified `/api/health` (`200`, `database: "connected"`), user registration, login, protected `/dashboard`, page refresh session persistence, normal user `/admin` `403` block, logout, `/dashboard` redirect after logout, and Admin Console user listing without password hashes.
 
 ---
 
