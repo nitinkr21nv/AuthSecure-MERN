@@ -40,7 +40,7 @@ function csrfProtection(req, res, next) {
   }
 
   const origin = req.get('Origin');
-  if (origin && origin !== env.CLIENT_URL) {
+  if (origin && !env.ALLOWED_ORIGINS.includes(origin)) {
     return res.status(403).json({
       success: false,
       message: 'Cross-origin request rejected.',
